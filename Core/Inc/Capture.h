@@ -5,24 +5,17 @@
 #include <stdbool.h>
 
 #define MAX_LINE_LEN   64
-#define MAX_LINES      100
 
+// this file only catches bytes from UART and turns them into one line at a time
 void Capture_Init(void);
 
+// call this from the UART interrupt, one byte at a time
 void Capture_ByteReceived(uint8_t byte);
 
+// ask this if a full line is ready to be read
 bool Capture_IsLineReady(void);
 
+// call this to take the ready line out (this also clears the ready flag)
 void Capture_GetLine(char *out_buf, uint16_t max_len);
-
-
-
-bool Capture_IsScriptComplete(void);
-
-uint16_t Capture_GetLineCount(void);
-
-bool Capture_GetScriptLine(uint16_t index, char *out_buf, uint16_t max_len);
-
-void Capture_ResetScript(void);
 
 #endif

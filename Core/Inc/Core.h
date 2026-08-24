@@ -1,13 +1,10 @@
-/*
- * Core.h
- *
- *  Created on: Aug 17, 2026
- *      Author: Acer
- */
+#ifndef CORE_H
+#define CORE_H
 
-#ifndef INC_CORE_H_
-#define INC_CORE_H_
+// this file is the brain, it decides what to do with every line that comes in
+void Core_Init(void);
 
+// call this every loop, it checks for new lines and runs the state machine
+void Core_Process(void);
 
-
-#endif /* INC_CORE_H_ */
+#endif

@@ -36,7 +36,10 @@ extern "C" {
 
 /* Exported types ------------------------------------------------------------*/
 /* USER CODE BEGIN ET */
-
+extern SPI_HandleTypeDef hspi1;
+extern I2C_HandleTypeDef hi2c1;
+extern ADC_HandleTypeDef hadc1;
+extern UART_HandleTypeDef huart1;
 /* USER CODE END ET */
 
 /* Exported constants --------------------------------------------------------*/
@@ -57,6 +60,12 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define CS_Pin GPIO_PIN_4
+#define CS_GPIO_Port GPIOA
+#define LEDGREEN_Pin GPIO_PIN_10
+#define LEDGREEN_GPIO_Port GPIOB
+#define LEDRED_Pin GPIO_PIN_11
+#define LEDRED_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
